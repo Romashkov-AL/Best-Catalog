@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: ./docker/Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      - APP_BUILD=docker
+      - DEBUG=False
+    volumes:
+      - db_data:/best_catalog/storage
+    ports:
+      - "${PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  db_data:
